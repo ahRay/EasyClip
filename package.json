@@ -1,0 +1,22 @@
+{
+  "name": "easyclip-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "app",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "app": "npm run start --workspace=app",
+    "server": "npm run dev --workspace=server",
+    "server:prod": "npm run start --workspace=server",
+    "dev": "concurrently \"npm run server\" \"npm run app\"",
+    "type-check": "npm run type-check --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.9.3"
+  }
+}
